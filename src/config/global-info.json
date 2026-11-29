@@ -1,7 +1,7 @@
 {
   "enabled": true,
   "label": "RELEASE",
-  "message": "Cutline 3.1.1 — Fixed TikTok Sound (/music/) loading & MP3 export",
+  "message": "Cutline 3.1.2 — 1-click Full Video (MP4) & Full Audio (MP3) downloads for YouTube, Twitch & TikTok",
   "tone": "success",
   "updatedAt": "2026-11-27"
 }

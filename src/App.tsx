@@ -537,7 +537,7 @@ export default function App() {
   const downloadFullMedia = useStableCallback((targetFormat: "mp4" | "mp3") => {
     if (!video || !ensureToolsReady()) return;
     const endMs = Math.max(1000, durationMs || video.durationMs);
-    const label = targetFormat === "mp3" ? "Sound" : "Full Video";
+    const label = targetFormat === "mp3" ? (video.source === "tiktok" ? "Sound" : "Audio") : "Full Video";
     const request: DownloadRequest = {
       clipId: `full-${targetFormat}-${newId()}`,
       clipName: `${video.title} (${label})`,
@@ -549,14 +549,15 @@ export default function App() {
       quality: targetFormat === "mp3" ? "best" : quality,
       format: targetFormat,
       precise: false,
+      fullVideo: true,
     };
     setExporting(true);
     void startDownload(request)
       .then(() =>
         toast(
           targetFormat === "mp3"
-            ? "Queued TikTok sound (MP3)."
-            : "Queued full TikTok video (MP4).",
+            ? "Queued full audio (MP3)."
+            : "Queued full video (MP4).",
           "success",
         ),
       )
@@ -995,8 +996,8 @@ export default function App() {
                 onNamingTemplate={changeNamingTemplate}
                 onMergeCuts={changeMergeCuts}
                 onExport={downloadAll}
-                onQuickFullVideo={video.source === "tiktok" && !video.audioOnly ? downloadFullVideo : undefined}
-                onQuickFullSound={video.source === "tiktok" ? downloadFullSound : undefined}
+                onQuickFullVideo={!video.audioOnly ? downloadFullVideo : undefined}
+                onQuickFullSound={downloadFullSound}
               />
 
               <ClipList

@@ -391,7 +391,7 @@ export const SettingsPanel = memo(function SettingsPanel({
               </div>
               <div className="about-row">
                 <span>Version</span>
-                <b>{version || "3.1.1"}</b>
+                <b>{version || "3.1.2"}</b>
               </div>
             </section>
           </div>

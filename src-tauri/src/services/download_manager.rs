@@ -267,13 +267,16 @@ fn build_args(
         if settings.auth_enabled { "0".into() } else { "3".into() },
         "--socket-timeout".into(),
         "20".into(),
-        "--download-sections".into(),
-        format!(
+    ];
+
+    if !task.full_video {
+        args.push("--download-sections".into());
+        args.push(format!(
             "*{}-{}",
             section_timestamp(section.start_ms),
             section_timestamp(section.end_ms)
-        ),
-    ];
+        ));
+    }
 
     if is_tiktok_sound {
         args.push("--playlist-items".into());
@@ -659,10 +662,14 @@ impl DownloadManager {
             "-hide_banner".into(),
             "-headers".into(),
             headers,
-            "-ss".into(),
-            section_timestamp(section.start_ms),
-            "-to".into(),
-            section_timestamp(section.end_ms),
+        ];
+        if !task.full_video {
+            args.push("-ss".into());
+            args.push(section_timestamp(section.start_ms));
+            args.push("-to".into());
+            args.push(section_timestamp(section.end_ms));
+        }
+        args.extend([
             "-i".into(),
             sound.play_url,
             "-vn".into(),
@@ -672,7 +679,7 @@ impl DownloadManager {
             "0".into(),
             "-metadata".into(),
             format!("title={}", sound.title),
-        ];
+        ]);
         if let Some(author) = sound.author {
             args.push("-metadata".into());
             args.push(format!("artist={author}"));

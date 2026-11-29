@@ -56,14 +56,15 @@ export const ClipToolbar = memo(function ClipToolbar({
 
   return (
     <section className="clip-toolbar" aria-label="Export options">
-      {isTiktok && (onQuickFullVideo || onQuickFullSound) ? (
-        <div className="tiktok-quick-actions" aria-label="Quick TikTok download">
+      {onQuickFullVideo || onQuickFullSound ? (
+        <div className="tiktok-quick-actions" aria-label="Quick full download">
           {!isAudioOnly && onQuickFullVideo ? (
             <button
               type="button"
               className="btn btn-primary tiktok-quick-btn"
               onClick={onQuickFullVideo}
               disabled={busy}
+              title={`Download the entire video (${qualityLabel(quality)} MP4)`}
             >
               <Film size={14} strokeWidth={2.1} />
               Full Video (MP4)
@@ -75,9 +76,14 @@ export const ClipToolbar = memo(function ClipToolbar({
               className={`btn ${isAudioOnly ? "btn-primary" : "btn-ghost"} tiktok-quick-btn`}
               onClick={onQuickFullSound}
               disabled={busy}
+              title="Download the full audio track as MP3"
             >
               <Music2 size={14} strokeWidth={2.1} />
-              {isAudioOnly ? "Download Sound (MP3)" : "Extract Sound (MP3)"}
+              {isAudioOnly
+                ? "Download Sound (MP3)"
+                : isTiktok
+                  ? "Extract Sound (MP3)"
+                  : "Full Audio (MP3)"}
             </button>
           ) : null}
         </div>

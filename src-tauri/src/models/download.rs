@@ -45,6 +45,8 @@ pub struct DownloadRequest {
     pub quality: String,
     pub format: String,
     pub precise: bool,
+    #[serde(default)]
+    pub full_video: bool,
 }
 
 impl DownloadRequest {
@@ -77,6 +79,8 @@ pub struct DownloadTask {
     pub quality: String,
     pub format: String,
     pub precise: bool,
+    #[serde(default)]
+    pub full_video: bool,
     pub status: DownloadStatus,
     pub progress: f32,
     pub downloaded_bytes: Option<u64>,
@@ -122,6 +126,7 @@ impl DownloadTask {
             quality: normalize_quality(&request.quality),
             format: normalize_format(&request.format),
             precise: request.precise,
+            full_video: request.full_video,
             status: DownloadStatus::Queued,
             progress: 0.0,
             downloaded_bytes: None,

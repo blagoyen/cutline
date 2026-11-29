@@ -80,6 +80,7 @@ export interface DownloadTask {
   quality: string;
   format: string;
   precise: boolean;
+  fullVideo?: boolean;
   status: DownloadStatus;
   progress: number;
   downloadedBytes: number | null;
@@ -111,6 +112,7 @@ export interface DownloadRequest {
   quality: string;
   format: string;
   precise: boolean;
+  fullVideo?: boolean;
 }
 
 export interface Settings {

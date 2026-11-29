@@ -44,7 +44,7 @@ pub struct UpdateResult {
 fn client() -> CmdResult<reqwest::Client> {
     reqwest::Client::builder()
         .timeout(std::time::Duration::from_secs(180))
-        .user_agent("Cutline-Updater/3.1.1")
+        .user_agent("Cutline-Updater/3.1.2")
         .build()
         .map_err(|err| {
             CommandError::new("HTTP_CLIENT_FAILED", "Could not start the update check.")
